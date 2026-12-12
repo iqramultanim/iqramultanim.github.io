@@ -58,7 +58,7 @@ $("#contact-links").append(
   h("a", { class: "btn", href: SITE.github, ...ext }, "GitHub")
 );
 
-// Theme toggle (defaults to dark; remembers choice)
+// Theme toggle (defaults to light; remembers choice)
 const root = document.documentElement, tbtn = $("#theme");
 const sunIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
 const moonIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
@@ -69,8 +69,9 @@ const setTheme = t => {
   tbtn.innerHTML = isLight ? moonIcon : sunIcon;
   tbtn.setAttribute("aria-label", label);
   tbtn.setAttribute("title", label);
+  $('meta[name="theme-color"]')?.setAttribute("content", isLight ? "#f6f3ea" : "#0b0d0e");
 };
-try { setTheme(localStorage.getItem("theme") || "dark"); } catch { setTheme("dark"); }
+try { setTheme(localStorage.getItem("theme") || "light"); } catch { setTheme("light"); }
 tbtn.onclick = () => {
   const next = root.dataset.theme === "light" ? "dark" : "light";
   setTheme(next);
